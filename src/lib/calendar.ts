@@ -3,6 +3,20 @@ import { endOfDay, getDaysInYear, isSameDay, isSameWeek } from 'date-fns'
 /** Each day further from the rim is this much smaller than the previous one. */
 export const DAY_SCALE_FACTOR = 0.88
 export const WEEKDAY_NAMES = ['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Вс']
+export const MONTH_NAMES = [
+  'Январь',
+  'Февраль',
+  'Март',
+  'Апрель',
+  'Май',
+  'Июнь',
+  'Июль',
+  'Август',
+  'Сентябрь',
+  'Октябрь',
+  'Ноябрь',
+  'Декабрь',
+]
 
 const HEADER_COLOR = 'hsl(350.55deg 49.8% 50%)'
 
@@ -22,6 +36,42 @@ function getJanFirstOffset(year: number) {
 /** Weeks (Monday to Sunday) that contain at least one day of the year: 53 or 54. */
 export function getWeekCount(year: number) {
   return Math.ceil((getJanFirstOffset(year) + getDaysInYear(new Date(year, 0, 1))) / 7)
+}
+
+/** Week (ray) number of a date of the year. */
+function getWeekNumber(year: number, date: Date) {
+  const dayIndex = Math.round((date.getTime() - new Date(year, 0, 1).getTime()) / 86_400_000)
+  return Math.floor((getJanFirstOffset(year) + dayIndex) / 7) + 1
+}
+
+/**
+ * Screen angle of a ray, clockwise from 12 o'clock. Week 0 points straight down and the year
+ * runs clockwise from there. Fractional week numbers give angles between rays.
+ */
+export function getRayScreenAngleDeg(weekNumber: number, rayCount: number) {
+  return (weekNumber * 360) / rayCount + 180
+}
+
+/** Point at `radius` along a screen angle, with y pointing down as on screen. */
+export function polarToXY(radius: number, screenAngleDeg: number) {
+  const rad = (screenAngleDeg * Math.PI) / 180
+  return { x: radius * Math.sin(rad), y: -radius * Math.cos(rad) }
+}
+
+/** Angular extent of each month around the circle, from its first week's ray to its last's. */
+export function getMonthArcs(year: number, rayCount: number) {
+  return MONTH_NAMES.map((name, month) => {
+    const firstWeek = getWeekNumber(year, new Date(year, month, 1))
+    const lastWeek = getWeekNumber(year, new Date(year, month + 1, 0))
+    return {
+      name,
+      month,
+      // Half a ray of padding on both sides so the arc covers the rays' full width
+      startAngleDeg: getRayScreenAngleDeg(firstWeek - 0.5, rayCount),
+      endAngleDeg: getRayScreenAngleDeg(lastWeek + 0.5, rayCount),
+      midAngleDeg: getRayScreenAngleDeg((firstWeek + lastWeek) / 2, rayCount),
+    }
+  })
 }
 
 /** Days of the given week, 1-based; week 0 is the weekday-name header. */

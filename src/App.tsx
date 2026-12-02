@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { CurvedMonthLabels, HorizontalMonthLabels } from './components/MonthLabels'
 import { Week } from './components/Week'
 import { getWeekCount } from './lib/calendar'
 
@@ -9,7 +10,7 @@ export function App() {
   const rayCount = getWeekCount(year) + 1
 
   return (
-    <main className="flex h-dvh w-full items-center justify-center">
+    <main className="flex h-dvh w-full items-center justify-center overflow-hidden">
       {/* Zero-size anchor at the centre of the circle; everything is positioned around it. */}
       <div className="relative">
         <div className="absolute top-[calc(var(--inner-d)/-2)] left-[calc(var(--inner-d)/-2)] flex size-(--inner-d) items-center justify-center rounded-full border border-neutral-300">
@@ -24,6 +25,8 @@ export function App() {
             now={now}
           />
         ))}
+        <CurvedMonthLabels year={year} rayCount={rayCount} />
+        <HorizontalMonthLabels year={year} rayCount={rayCount} />
       </div>
     </main>
   )

@@ -1,8 +1,12 @@
 @import 'tailwindcss';
 
+/* Enough room beside the circle for horizontal month names. */
+@custom-variant wide (@media (min-aspect-ratio: 4/3));
+
 :root {
   /* Circle geometry, all derived from the outer diameter. */
-  --outer-d: 95vmin;
+  /* Leaves room around the circle for the month names. */
+  --outer-d: 82vmin;
   --inner-d: calc(var(--outer-d) * 0.4);
   --week-w: calc(var(--outer-d) * 0.05);
 }
