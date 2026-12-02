@@ -16,5 +16,6 @@ npm run dev      # dev server at http://localhost:5173/calendar/
 npm run build    # type-check and build to dist/
 npm run lint     # oxlint
 npm run format   # prettier
-npm run deploy   # build and publish dist/ to the gh-pages branch
 ```
+
+Pushing to `main` deploys to GitHub Pages via `.github/workflows/deploy.yml`. A Husky pre-push hook runs lint and build first.
