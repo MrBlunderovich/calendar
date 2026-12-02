@@ -1,9 +1,18 @@
-import { WEEK_ANGLE_DEG, getWeekDays } from '../lib/calendar'
+import { getWeekDays } from '../lib/calendar'
 import { Day } from './Day'
 
 /** One ray of the circle: 7 days from the rim inwards, then the week number. */
-export function Week({ year, weekNumber, now }: { year: number; weekNumber: number; now: Date }) {
-  const angleDeg = weekNumber * WEEK_ANGLE_DEG
+export function Week({
+  year,
+  weekNumber,
+  angleDeg,
+  now,
+}: {
+  year: number
+  weekNumber: number
+  angleDeg: number
+  now: Date
+}) {
   return (
     <div
       className="absolute top-[calc(var(--outer-d)/-2)] left-[calc(var(--week-w)/-2)] flex h-(--outer-d) w-(--week-w) flex-col items-center gap-[calc(var(--week-w)*0.1)]"
@@ -19,7 +28,7 @@ export function Week({ year, weekNumber, now }: { year: number; weekNumber: numb
         />
       ))}
       <div
-        className="text-[10px] leading-normal text-neutral-300"
+        className="text-[calc(var(--week-w)*0.21)] leading-normal text-neutral-300"
         style={{ transform: `rotate(-${angleDeg + 180}deg)` }}
       >
         {weekNumber}
